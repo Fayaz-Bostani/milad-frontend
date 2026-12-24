@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   سیستم تم روشن و تاریک — میلاد فرفورژه
+   Light: Warm Alabaster & Forged Iron (مرمر گرم و آهن آهنگری‌شده)
+   Dark:  Obsidian Forge & Glowing Ember (ابسیدین و اخگر نارنجی)
+   Portal: Ivory & Antique Gold (Light) / Espresso Obsidian & Champagne Gold (Dark)
+   ===================================================================== */
+
+:root {
+  color-scheme: light;
+  --canvas: 246 243 238;        /* #f6f3ee */
+  --surface: 255 255 255;       /* #ffffff */
+  --surface-2: 241 236 228;     /* #f1ece4 */
+  --surface-3: 232 225 214;     /* #e8e1d6 */
+  --line: 226 219 208;          /* #e2dbd0 */
+  --line-strong: 205 196 182;   /* #cdc4b6 */
+  --ink: 24 22 19;              /* #181613 */
+  --ink-2: 68 62 55;            /* #443e37 */
+  --ink-muted: 112 103 93;      /* #70675d */
+  --ink-faint: 146 136 124;     /* #92887c */
+  --accent: 194 65 12;          /* #c2410c (WCAG AA on light) */
+
+  /* Portal (Customer & Worker) — Warm Ivory & Antique Gold */
+  --gold: 184 139 42;           /* #b88b2a */
+  --gold-text: 132 92 10;       /* #845c0a — WCAG AA contrast on ivory */
+  --portal-bg: 249 245 236;     /* #f9f5ec */
+  --portal-card: 255 253 248;   /* #fffdf8 */
+  --portal-input: 245 239 226;  /* #f5efe2 */
+  --portal-line: 214 190 132;   /* #d6be84 */
+
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(180, 168, 150, 0.38);
+  --glass-dark-bg: rgba(255, 255, 255, 0.94);
+  --glass-dark-border: rgba(180, 168, 150, 0.45);
+  --portal-bg-grad: radial-gradient(ellipse at 50% -10%, #efe5cf 0%, #f7f2e7 46%, #f3ece0 100%);
+  --portal-hero-grad: linear-gradient(135deg, #fffbf2 0%, #f7eedc 55%, #f2e4c7 100%);
+  --portal-header-bg: rgba(249, 245, 236, 0.88);
+  --scroll-track: #ebe4d9;
+  --scroll-thumb: #d97706;
+  --scroll-thumb-hover: #b45309;
+  --backdrop-overlay: rgba(24, 22, 19, 0.48);
+
+  --shadow-soft: 0 2px 10px -2px rgba(28, 25, 23, 0.06);
+  --shadow-card: 0 6px 24px -6px rgba(28, 25, 23, 0.08), 0 1px 3px rgba(28, 25, 23, 0.04);
+  --shadow-elevated: 0 20px 50px -12px rgba(28, 25, 23, 0.18), 0 4px 12px -4px rgba(28, 25, 23, 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: 11 15 25;           /* #0b0f19 */
+  --surface: 19 25 38;          /* #131926 */
+  --surface-2: 27 35 52;        /* #1b2334 */
+  --surface-3: 37 47 68;        /* #252f44 */
+  --line: 38 49 70;             /* #263146 */
+  --line-strong: 56 70 98;      /* #384662 */
+  --ink: 245 247 251;           /* #f5f7fb */
+  --ink-2: 203 213 225;         /* #cbd5e1 */
+  --ink-muted: 148 163 184;     /* #94a3b8 */
+  --ink-faint: 100 116 139;     /* #64748b */
+  --accent: 251 146 60;         /* #fb923c */
+
+  /* Portal (Customer & Worker) — Espresso Obsidian & Champagne Gold */
+  --gold: 201 168 76;           /* #c9a84c */
+  --gold-text: 230 199 119;     /* #e6c777 */
+  --portal-bg: 11 10 9;         /* #0b0a09 */
+  --portal-card: 22 19 16;      /* #161310 */
+  --portal-input: 15 13 11;     /* #0f0d0b */
+  --portal-line: 201 168 76;
+
+  --glass-bg: rgba(19, 25, 38, 0.78);
+  --glass-border: rgba(148, 163, 184, 0.14);
+  --glass-dark-bg: rgba(15, 20, 32, 0.92);
+  --glass-dark-border: rgba(148, 163, 184, 0.14);
+  --portal-bg-grad: radial-gradient(ellipse at 50% -10%, #2d2217 0%, #13100d 46%, #0b0a09 100%);
+  --portal-hero-grad: linear-gradient(135deg, #211910 0%, #14100c 55%, #1d160e 100%);
+  --portal-header-bg: rgba(11, 10, 9, 0.85);
+  --scroll-track: #131926;
+  --scroll-thumb: #ea580c;
+  --scroll-thumb-hover: #f97316;
+  --backdrop-overlay: rgba(2, 6, 23, 0.74);
+
+  --shadow-soft: 0 2px 12px -2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-elevated: 0 25px 60px -15px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  direction: rtl;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  direction: rtl;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.28s ease, color 0.22s ease;
+}
+
+/* حلقه فوکوس دسترس‌پذیر برای پیمایش با کیبورد */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+/* اسکرول‌بار سفارشی */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+/* انیمیشن‌ها */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.42); }
+  50%       { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+.fade-in    { animation: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.slide-in   { animation: slideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.scale-in   { animation: scaleIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.pulse-glow { animation: pulse-glow 2.4s infinite; }
+.float-slow { animation: floatSlow 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in, .slide-in, .scale-in, .pulse-glow, .float-slow {
+    animation: none !important;
+  }
+  * { transition-duration: 0.01ms !important; }
+}
+
+@layer components {
+/* کارت شیشه‌ای — هماهنگ با تم روشن و تاریک */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.glass-dark {
+  background: var(--glass-dark-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* دکمه‌های اصلی */
+.btn-primary {
+  @apply bg-gradient-to-l from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-semibold px-4 py-2 rounded-xl transition-all duration-200 inline-flex items-center gap-2 shadow-sm hover:shadow-glow-primary active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-secondary {
+  @apply bg-surface-2 hover:bg-surface-3 text-ink-2 border border-line hover:border-line-strong font-medium px-4 py-2 rounded-xl transition-all duration-200 inline-flex items-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-danger {
+  @apply bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/25 font-medium px-4 py-2 rounded-xl transition-all duration-200 inline-flex items-center gap-2 active:scale-[0.98] disabled:opacity-50;
+}
+
+/* فیلدهای ورودی */
+.input-field {
+  @apply w-full bg-surface border border-line-strong text-ink rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all placeholder-ink-faint;
+}
+.dark .input-field {
+  @apply bg-surface-2/80 border-line;
+}
+.input-field option {
+  background-color: rgb(var(--surface));
+  color: rgb(var(--ink));
+}
+.label {
+  @apply block text-ink-2 text-sm font-medium mb-1.5;
+}
+
+/* جدول */
+.table-wrapper {
+  @apply overflow-x-auto rounded-2xl border border-line bg-surface/90;
+  box-shadow: var(--shadow-soft);
+  direction: rtl;
+}
+table.milad-table {
+  @apply w-full text-sm border-collapse;
+}
+table.milad-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+table.milad-table thead tr {
+  @apply bg-surface-2/95 text-ink-muted;
+  backdrop-filter: blur(8px);
+}
+table.milad-table thead th {
+  @apply px-4 py-3.5 text-right font-semibold text-xs whitespace-nowrap border-b border-line;
+}
+table.milad-table tbody tr {
+  @apply border-t border-line/70 hover:bg-surface-2/60 transition-colors;
+}
+table.milad-table tbody td {
+  @apply px-4 py-3.5 text-ink-2 align-middle;
+  font-variant-numeric: tabular-nums;
+}
+
+/* کارت موبایل برای جدول‌های واکنش‌گرا */
+.mobile-data-card {
+  @apply glass rounded-2xl p-4 space-y-3 border border-line;
+}
+
+/* بج وضعیت — خوانا در هر دو تم */
+.badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap;
+}
+.badge-green  { @apply bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25; }
+.badge-orange { @apply bg-orange-500/15 text-orange-700 dark:text-orange-300 border border-orange-500/25; }
+.badge-blue   { @apply bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/25; }
+.badge-red    { @apply bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/25; }
+.badge-purple { @apply bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/25; }
+.badge-gray   { @apply bg-surface-2 text-ink-muted border border-line; }
+
+/* کارت آمار */
+.stat-card {
+  @apply glass rounded-2xl p-5 flex flex-col gap-2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* سایدبار */
+.sidebar-link {
+  @apply relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-ink-muted hover:text-ink hover:bg-surface-2 transition-all duration-200 cursor-pointer font-medium;
+}
+.sidebar-link.active {
+  @apply bg-primary-500/15 text-accent border border-primary-500/25 font-semibold;
+}
+.sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 999px;
+  background: rgb(var(--accent));
+}
+
+/* فیلتر چیپ */
+.filter-chip {
+  @apply px-3.5 py-2 rounded-xl text-sm font-medium transition-all border border-line bg-surface text-ink-muted hover:text-ink hover:border-line-strong;
+}
+.filter-chip-active {
+  @apply bg-gradient-to-l from-primary-500 to-primary-600 text-white border-primary-600 shadow-sm;
+}
+
+/* =====================================================================
+   استایل‌های پنل طلایی (مشتری و کارگر) — هماهنگ با هر دو تم روشن و تاریک
+   ===================================================================== */
+.portal-bg {
+  background: var(--portal-bg-grad);
+  min-height: 100vh;
+}
+.portal-header {
+  background: var(--portal-header-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgb(var(--gold) / 0.28);
+}
+.portal-hero {
+  background: var(--portal-hero-grad);
+  border: 1px solid rgb(var(--gold) / 0.34);
+  box-shadow: var(--shadow-card);
+}
+.portal-card {
+  background-color: rgb(var(--portal-card) / 0.92);
+  border: 1px solid rgb(var(--gold) / 0.25);
+  box-shadow: var(--shadow-card);
+  border-radius: 1rem;
+}
+.portal-input {
+  @apply w-full rounded-xl px-3.5 py-2.5 text-sm transition-all focus:outline-none;
+  background-color: rgb(var(--portal-input));
+  border: 1px solid rgb(var(--gold) / 0.34);
+  color: rgb(var(--ink));
+}
+.portal-input::placeholder { color: rgb(var(--ink-faint)); }
+.portal-input:focus {
+  border-color: rgb(var(--gold));
+  box-shadow: 0 0 0 3px rgb(var(--gold) / 0.16);
+}
+.portal-input option {
+  background-color: rgb(var(--portal-card));
+  color: rgb(var(--ink));
+}
+.portal-btn {
+  @apply px-4 py-2 rounded-xl text-sm font-bold transition-all disabled:opacity-60 active:scale-[0.98];
+  color: #1f1606;
+  background: linear-gradient(to left, #e9ca77, #c9a84c);
+  box-shadow: 0 4px 16px -6px rgba(184, 139, 42, 0.55);
+}
+.portal-btn:hover { filter: brightness(1.06); }
+.portal-ghost {
+  @apply px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors;
+  color: rgb(var(--gold-text));
+  border: 1px solid rgb(var(--gold) / 0.42);
+}
+.portal-ghost:hover {
+  background-color: rgb(var(--gold) / 0.12);
+}
+.portal-tab-on {
+  color: #1f1606;
+  background: linear-gradient(to left, #e9ca77, #c9a84c);
+  border-color: rgb(var(--gold));
+  font-weight: 700;
+  box-shadow: 0 4px 14px -6px rgba(184, 139, 42, 0.5);
+}
+.portal-tab-off {
+  color: rgb(var(--ink-2));
+  border-color: rgb(var(--gold) / 0.3);
+  background: transparent;
+}
+.portal-tab-off:hover {
+  color: rgb(var(--ink));
+  border-color: rgb(var(--gold) / 0.65);
+  background-color: rgb(var(--gold) / 0.08);
+}
+
+/* پس‌زمینه مشبک مهندسی ظریف */
+.forge-pattern {
+  background-image:
+    linear-gradient(to right, rgba(234, 88, 12, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 88, 12, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.dark .forge-pattern {
+  background-image:
+    linear-gradient(to right, rgba(249, 115, 22, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(249, 115, 22, 0.07) 1px, transparent 1px);
+}
+
+/* حذف فلش‌های افزایش/کاهش از فیلدهای عددی */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* مودال */
+.modal-overlay {
+  @apply fixed inset-0 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4;
+  background-color: var(--backdrop-overlay);
+}
+.modal-box {
+  @apply glass-dark rounded-2xl w-full max-w-lg max-h-[90vh] scale-in;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* اطمینان از خوانایی چارت‌ها در هر دو تم */
+.recharts-default-tooltip {
+  border-radius: 0.75rem !important;
+}
+}
